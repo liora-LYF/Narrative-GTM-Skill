@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Narrative & GTM Skill</title>
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --bg2: #0e1117;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.08);
+      --text: #f7f8ff;
+      --muted: rgba(247,248,255,0.68);
+      --violet: #6c5ce7;
+      --cyan: #00d2ff;
+      --pink: #ff4ecd;
+      --lime: #45f0a8;
+      --gradient: linear-gradient(135deg, #6c5ce7, #00d2ff 52%, #ff4ecd);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(108,92,231,0.34), transparent 34rem),
+        radial-gradient(circle at 86% 12%, rgba(0,210,255,0.2), transparent 30rem),
+        radial-gradient(circle at 58% 88%, rgba(255,78,205,0.17), transparent 34rem),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.7;
+    }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 34px 0 76px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 54px; gap: 18px; }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 900; }
+    .logo-mark { width: 36px; height: 36px; border-radius: 14px; background: var(--gradient); box-shadow: 0 0 36px rgba(0,210,255,.35); }
+    .pill { padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: rgba(255,255,255,.04); }
+    .hero { display: grid; grid-template-columns: 1.12fr .88fr; gap: 28px; min-height: 530px; align-items: center; }
+    .eyebrow { color: var(--cyan); font-size: 13px; font-weight: 900; text-transform: uppercase; }
+    h1 { margin: 12px 0 18px; font-size: clamp(46px, 7.8vw, 88px); line-height: .96; letter-spacing: 0; }
+    .lead { max-width: 740px; margin: 0; color: var(--muted); font-size: 20px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 0 18px; border-radius: 18px; text-decoration: none; color: var(--text); border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); backdrop-filter: blur(18px); }
+    .btn.primary { border: 0; background: var(--gradient); color: #06111d; font-weight: 900; box-shadow: 0 18px 52px rgba(108,92,231,.3); }
+    .card, .metric, .feature, .step, .preview, .cta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 22px 70px rgba(0,0,0,.26);
+      backdrop-filter: blur(22px);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .card:hover, .metric:hover, .feature:hover, .step:hover { transform: translateY(-4px); border-color: rgba(0,210,255,.28); box-shadow: 0 28px 92px rgba(0,210,255,.12); }
+    .hero-panel { padding: 26px; display: grid; gap: 16px; }
+    .route { padding: 18px; border-radius: 18px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); }
+    .route b { display: block; color: var(--cyan); margin-bottom: 5px; }
+    section { margin-top: 54px; }
+    .section-title { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 18px; }
+    h2 { margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: 0; }
+    .section-title p { max-width: 540px; margin: 0; color: var(--muted); }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .metric { padding: 22px; min-height: 136px; }
+    .metric strong { display: block; font-size: 36px; line-height: 1; background: var(--gradient); -webkit-background-clip: text; color: transparent; }
+    .metric span { display: block; color: var(--muted); margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { padding: 22px; min-height: 218px; }
+    .icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 16px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.07); margin-bottom: 16px; font-weight: 900; color: var(--lime); }
+    h3 { margin: 0 0 8px; font-size: 19px; }
+    .feature p, .step p { margin: 0; color: var(--muted); }
+    .workflow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step { padding: 22px; min-height: 176px; }
+    .step small { display: block; color: var(--pink); font-weight: 900; margin-bottom: 10px; }
+    .preview { padding: 28px; }
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 14px; border-bottom: 1px solid rgba(255,255,255,.14); text-align: left; vertical-align: top; }
+    th { color: var(--cyan); font-size: 13px; }
+    .list { display: grid; gap: 12px; }
+    .list div { padding: 15px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); border-radius: 18px; color: var(--muted); }
+    .list b { color: var(--lime); }
+    .cta { padding: 34px; display: flex; justify-content: space-between; align-items: center; gap: 22px; background: linear-gradient(135deg, rgba(108,92,231,.25), rgba(0,210,255,.11), rgba(255,78,205,.18)); }
+    .cta p { color: var(--muted); margin: 8px 0 0; }
+    @media (max-width: 920px) {
+      .hero, .preview-grid { grid-template-columns: 1fr; }
+      .metrics, .grid, .workflow { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 20px, 1180px); padding-top: 20px; }
+      .nav, .section-title, .cta { flex-direction: column; align-items: flex-start; }
+      .metrics, .grid, .workflow { grid-template-columns: 1fr; }
+      h1 { font-size: 40px; }
+      .lead { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav">
+      <div class="logo"><span class="logo-mark"></span>Narrative & GTM Skill</div>
+      <div class="pill">品牌叙事与市场进入AI</div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Consulting-grade AI Skill</div>
+        <h1>把品牌战略变成市场进入系统</h1>
+        <p class="lead">从定位、人群、品类、产品和商业目标出发，生成品牌叙事、用户语言、内容矩阵、渠道分发、转化漏斗与一页式 GTM 摘要。</p>
+        <div class="actions">
+          <a class="btn primary" href="#modules">查看模块</a>
+          <a class="btn" href="#preview">输出预览</a>
+        </div>
+      </div>
+      <aside class="card hero-panel">
+        <div class="route"><b>输入</b>品牌战略 / 目标用户 / 品类信息 / 产品信息 / 商业目标</div>
+        <div class="route"><b>处理</b>战略解码 → 用户语言 → 叙事构建 → GTM路径 → 渠道转化</div>
+        <div class="route"><b>输出</b>完整 HTML 版 Narrative & GTM 市场进入方案</div>
+      </aside>
+    </section>
+
+    <section class="metrics">
+      <div class="metric"><strong>10</strong><span>咨询级输出模块</span></div>
+      <div class="metric"><strong>8</strong><span>AI执行步骤</span></div>
+      <div class="metric"><strong>3</strong><span>信息层级：认知/信任/行动</span></div>
+      <div class="metric"><strong>4</strong><span>增长闭环：GTM/内容/IP/Campaign</span></div>
+    </section>
+
+    <section id="modules">
+      <div class="section-title">
+        <h2>能力模块</h2>
+        <p>Skill 模块覆盖从战略落地到内容生产、渠道分发、私域承接和执行优先级的完整链路。</p>
+      </div>
+      <div class="grid">
+        <article class="feature"><div class="icon">01</div><h3>品牌叙事体系</h3><p>输出一句话品牌故事、核心叙事主线与认知-信任-行动三层信息结构。</p></article>
+        <article class="feature"><div class="icon">02</div><h3>用户语言体系</h3><p>把品牌语言转译为用户听得懂、愿意搜索、可以转述的表达方式。</p></article>
+        <article class="feature"><div class="icon">03</div><h3>GTM市场进入路径</h3><p>设计第一次接触、内容触达、信任建立与转化承接路径。</p></article>
+        <article class="feature"><div class="icon">04</div><h3>内容表达系统</h3><p>形成主题矩阵、阶段内容、表达结构和可直接生产的内容方向。</p></article>
+        <article class="feature"><div class="icon">05</div><h3>渠道策略</h3><p>明确主渠道、辅渠道、承接渠道及不同渠道的 Narrative 版本。</p></article>
+        <article class="feature"><div class="icon">06</div><h3>转化漏斗</h3><p>定义流量路径、转化节点、CTA、私域承接方式和复盘指标。</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>执行工作流</h2>
+        <p>内置 McKinsey GTM、BCG STPE、AIDA、Golden Circle、StoryBrand、Ogilvy Positioning 等方法论。</p>
+      </div>
+      <div class="workflow">
+        <article class="step"><small>Strategy</small><h3>战略解码</h3><p>抽取目标用户、价值主张、差异化和市场进入任务。</p></article>
+        <article class="step"><small>Narrative</small><h3>叙事压缩</h3><p>完成 Why/How/What、一句话故事和心智锚点。</p></article>
+        <article class="step"><small>Messaging</small><h3>内容系统</h3><p>建立主题矩阵、用户语言、内容阶段和渠道表达。</p></article>
+        <article class="step"><small>Funnel</small><h3>转化闭环</h3><p>连接曝光、理解、信任、行动、私域和复盘。</p></article>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="section-title">
+        <h2>输出预览</h2>
+        <p>最终方案必须是可执行 HTML，而不是空泛战略描述。</p>
+      </div>
+      <div class="preview">
+        <div class="preview-grid">
+          <table>
+            <thead><tr><th>模块</th><th>关键产出</th></tr></thead>
+            <tbody>
+              <tr><td>Narrative</td><td>品牌核心故事 / 叙事主线 / 信息层级</td></tr>
+              <tr><td>GTM</td><td>第一次接触 / 内容触达 / 信任建立 / 转化路径</td></tr>
+              <tr><td>Content</td><td>主题矩阵 / 阶段内容 / 表达策略</td></tr>
+              <tr><td>Funnel</td><td>流量路径 / 转化节点 / 私域承接</td></tr>
+            </tbody>
+          </table>
+          <div class="list">
+            <div><b>P0</b>：必须立即执行的叙事、内容、渠道与承接动作。</div>
+            <div><b>P1</b>：增强信任、提升效率、扩大分发的动作。</div>
+            <div><b>P2</b>：可选的 PR、合作、IP 或长期资产动作。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div>
+        <h2>一页启动指令</h2>
+        <p>使用 `$narrative-gtm-skill`，输入品牌战略、目标用户、品类、产品、渠道和商业目标，即可生成完整方案。</p>
+      </div>
+      <a class="btn primary" href="#modules">开始使用</a>
+    </section>
+  </main>
+</body>
+</html>

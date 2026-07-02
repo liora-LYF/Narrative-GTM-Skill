@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Narrative & GTM Market Entry Plan</title>
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --bg2: #0e1117;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.08);
+      --text: #f6f8ff;
+      --muted: rgba(246,248,255,0.68);
+      --line: rgba(255,255,255,0.14);
+      --cyan: #00d2ff;
+      --pink: #ff4ecd;
+      --violet: #6c5ce7;
+      --green: #45f0a8;
+      --gradient: linear-gradient(135deg, #6c5ce7 0%, #00d2ff 48%, #ff4ecd 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(108,92,231,0.28), transparent 32rem),
+        radial-gradient(circle at 82% 6%, rgba(0,210,255,0.18), transparent 28rem),
+        radial-gradient(circle at 70% 72%, rgba(255,78,205,0.15), transparent 30rem),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.72;
+    }
+    a { color: inherit; }
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 72px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 54px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0; }
+    .mark { width: 34px; height: 34px; border-radius: 12px; background: var(--gradient); box-shadow: 0 0 34px rgba(0,210,255,0.35); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,0.16); color: var(--text);
+      min-height: 44px; padding: 0 18px; border-radius: 18px; text-decoration: none;
+      background: rgba(255,255,255,0.06); backdrop-filter: blur(18px);
+    }
+    .button.primary { border: 0; background: var(--gradient); color: #07101b; font-weight: 800; box-shadow: 0 18px 46px rgba(108,92,231,0.28); }
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: stretch; min-height: 520px; }
+    .hero-copy { padding: 28px 0; display: flex; flex-direction: column; justify-content: center; }
+    .eyebrow { color: var(--cyan); font-weight: 800; font-size: 13px; text-transform: uppercase; }
+    h1 { margin: 14px 0 20px; font-size: clamp(44px, 7vw, 86px); line-height: 0.95; letter-spacing: 0; }
+    .lead { color: var(--muted); font-size: 20px; max-width: 720px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .panel, .metric, .feature, .step, .preview, .cta {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: 0 22px 70px rgba(0,0,0,0.28); backdrop-filter: blur(22px);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .panel:hover, .metric:hover, .feature:hover, .step:hover { transform: translateY(-4px); border-color: rgba(0,210,255,0.28); box-shadow: 0 28px 90px rgba(0,210,255,0.12); }
+    .hero-card { padding: 26px; display: grid; gap: 16px; align-content: center; }
+    .signal { padding: 18px; border-radius: 18px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); }
+    .signal strong { display: block; font-size: 14px; color: var(--cyan); margin-bottom: 6px; }
+    section { margin-top: 54px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+    h2 { margin: 0; font-size: clamp(26px, 4vw, 42px); line-height: 1.1; letter-spacing: 0; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 520px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .metric { padding: 22px; min-height: 132px; }
+    .metric b { display: block; font-size: 34px; line-height: 1; background: var(--gradient); -webkit-background-clip: text; color: transparent; }
+    .metric span { display: block; color: var(--muted); margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { padding: 22px; min-height: 210px; }
+    .icon { width: 42px; height: 42px; border-radius: 16px; display: grid; place-items: center; background: rgba(255,255,255,0.08); border: 1px solid var(--line); margin-bottom: 16px; }
+    .feature h3, .step h3 { margin: 0 0 10px; font-size: 19px; }
+    .feature p, .step p { margin: 0; color: var(--muted); }
+    .workflow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step { padding: 22px; position: relative; min-height: 180px; }
+    .step small { color: var(--pink); font-weight: 800; }
+    .preview { padding: 28px; overflow: hidden; }
+    .preview-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 18px; }
+    .table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 18px; }
+    .table th, .table td { padding: 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .table th { color: var(--cyan); font-size: 13px; }
+    .journey { display: grid; gap: 12px; }
+    .journey-item { padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); }
+    .journey-item b { color: var(--green); }
+    .cta { padding: 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: linear-gradient(135deg, rgba(108,92,231,0.22), rgba(0,210,255,0.10), rgba(255,78,205,0.18)); }
+    .cta p { color: var(--muted); margin: 8px 0 0; }
+    @media (max-width: 900px) {
+      .hero, .preview-grid { grid-template-columns: 1fr; }
+      .metrics, .grid, .workflow { grid-template-columns: repeat(2, 1fr); }
+      h1 { font-size: 48px; }
+    }
+    @media (max-width: 620px) {
+      .page { width: min(100% - 20px, 1180px); padding-top: 20px; }
+      .nav, .section-head, .cta { align-items: flex-start; flex-direction: column; }
+      .metrics, .grid, .workflow { grid-template-columns: 1fr; }
+      h1 { font-size: 40px; }
+      .lead { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav">
+      <div class="brand"><span class="mark"></span><span>Narrative & GTM</span></div>
+      <a class="button" href="#summary">Executive Summary</a>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Brand Strategy to Market Conversion</div>
+        <h1>让战略被市场理解，并被用户转化</h1>
+        <p class="lead">将品牌定位、人群洞察、产品能力和商业目标，转化为叙事、内容、渠道和转化漏斗的一体化 GTM 方案。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#path">查看GTM路径</a>
+          <a class="button" href="#content">查看内容系统</a>
+        </div>
+      </div>
+      <aside class="panel hero-card">
+        <div class="signal"><strong>Core Narrative</strong>{一句话品牌核心故事}</div>
+        <div class="signal"><strong>First Contact</strong>{用户第一次接触路径}</div>
+        <div class="signal"><strong>Conversion</strong>{内容 → 信任 → 私域/销售 → 转化}</div>
+      </aside>
+    </section>
+
+    <section class="metrics" id="summary">
+      <div class="metric"><b>01</b><span>品牌叙事体系</span></div>
+      <div class="metric"><b>02</b><span>用户语言体系</span></div>
+      <div class="metric"><b>03</b><span>GTM市场进入路径</span></div>
+      <div class="metric"><b>04</b><span>转化漏斗与执行优先级</span></div>
+    </section>
+
+    <section id="content">
+      <div class="section-head">
+        <h2>Skill模块</h2>
+        <p>每个模块都必须输出能被内容、投放、私域和销售团队直接使用的策略资产。</p>
+      </div>
+      <div class="grid">
+        <article class="feature"><div class="icon">N</div><h3>Narrative System</h3><p>构建品牌核心故事、叙事主线和认知-信任-行动的信息层级。</p></article>
+        <article class="feature"><div class="icon">U</div><h3>User Language</h3><p>将品牌语言转译成用户听得懂、会搜索、能转述的表达。</p></article>
+        <article class="feature"><div class="icon">G</div><h3>GTM Path</h3><p>设计第一次接触、内容推进、信任建立和转化路径。</p></article>
+        <article class="feature"><div class="icon">C</div><h3>Content System</h3><p>输出主题矩阵、阶段内容和可执行的标题/脚本结构。</p></article>
+        <article class="feature"><div class="icon">F</div><h3>Channel & Funnel</h3><p>定义主渠道、辅渠道、承接渠道和完整用户旅程。</p></article>
+        <article class="feature"><div class="icon">Q</div><h3>Alignment Check</h3><p>校验战略、叙事、内容、渠道和转化是否一致。</p></article>
+      </div>
+    </section>
+
+    <section id="path">
+      <div class="section-head">
+        <h2>Workflow</h2>
+        <p>从战略解码开始，到内容增长和转化复盘形成闭环。</p>
+      </div>
+      <div class="workflow">
+        <article class="step"><small>01</small><h3>战略解码</h3><p>Where to play / How to win / What to do。</p></article>
+        <article class="step"><small>02</small><h3>叙事压缩</h3><p>Why / How / What 与一句话心智表达。</p></article>
+        <article class="step"><small>03</small><h3>内容分发</h3><p>按 Attention / Interest / Desire / Action 分层。</p></article>
+        <article class="step"><small>04</small><h3>转化承接</h3><p>私域、落地页、销售和复盘指标闭环。</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Output Preview</h2>
+        <p>以下为最终报告的核心结构示例，正式输出需替换为具体品牌判断。</p>
+      </div>
+      <div class="preview">
+        <div class="preview-grid">
+          <table class="table">
+            <thead><tr><th>阶段</th><th>用户问题</th><th>策略任务</th></tr></thead>
+            <tbody>
+              <tr><td>认知</td><td>这和我有什么关系</td><td>场景痛点与第一触达</td></tr>
+              <tr><td>信任</td><td>为什么相信你</td><td>证明点、案例、真实体验</td></tr>
+              <tr><td>行动</td><td>我现在做什么</td><td>CTA、私域承接、销售跟进</td></tr>
+            </tbody>
+          </table>
+          <div class="journey">
+            <div class="journey-item"><b>主渠道</b>：{小红书/抖音/官网/线下}</div>
+            <div class="journey-item"><b>核心内容</b>：{场景叙事/情绪叙事/理性证明}</div>
+            <div class="journey-item"><b>转化节点</b>：{搜索/私信/留资/到访/成交}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div>
+        <h2>GTM一页总结</h2>
+        <p>目标用户、核心叙事、主渠道、内容主线、转化路径、P0动作和成功指标应能在一页内讲清。</p>
+      </div>
+      <a class="button primary" href="#summary">回到摘要</a>
+    </section>
+  </main>
+</body>
+</html>

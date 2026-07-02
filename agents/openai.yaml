@@ -1,0 +1,6 @@
+interface:
+  display_name: "Narrative & GTM Skill"
+  short_description: "Turn brand strategy into market-ready narrative and GTM"
+  default_prompt: "Use $narrative-gtm-skill to create a complete Narrative & GTM market-entry plan from my brand strategy, target users, category, product, channels, competition, and business goals."
+policy:
+  allow_implicit_invocation: true
